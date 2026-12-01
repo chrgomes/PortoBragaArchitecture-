@@ -1,0 +1,58 @@
+@if (project(); as p) {
+  <article>
+    <header class="container head">
+      <a routerLink="/projects" class="back">← All projects</a>
+      <p class="eyebrow">{{ p.category }} · {{ p.location }}</p>
+      <h1 class="display">{{ p.title }}</h1>
+      <p class="lede">{{ p.summary }}</p>
+    </header>
+
+    <div class="container">
+      <figure class="cover">
+        <app-arch-image [src]="p.image" [alt]="p.title" [tone]="p.tone" [form]="p.form" />
+      </figure>
+    </div>
+
+    <section class="container body">
+      <dl class="facts">
+        <div><dt>Location</dt><dd>{{ p.location }}</dd></div>
+        <div><dt>Year</dt><dd>{{ p.year }}</dd></div>
+        <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
+        <div><dt>Area</dt><dd>{{ p.area }}</dd></div>
+        <div>
+          <dt>Materials</dt>
+          <dd>
+            @for (m of p.materials; track m) {
+              <span class="material">{{ m }}</span>
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <div class="prose">
+        @for (para of p.description; track $index) {
+          <p>{{ para }}</p>
+        }
+      </div>
+    </section>
+
+    @if (nav(); as n) {
+      <nav class="container pager" aria-label="More projects">
+        <a [routerLink]="['/projects', n.prev.slug]">
+          <span class="eyebrow">Previous</span>
+          <span class="pager__title">{{ n.prev.title }}</span>
+        </a>
+        <a [routerLink]="['/projects', n.next.slug]" class="pager__next">
+          <span class="eyebrow">Next</span>
+          <span class="pager__title">{{ n.next.title }}</span>
+        </a>
+      </nav>
+    }
+  </article>
+} @else {
+  <section class="container section missing">
+    <p class="eyebrow">404</p>
+    <h1 class="h2">We couldn't find that project.</h1>
+    <a routerLink="/projects" class="btn">Back to all projects</a>
+  </section>
+}
